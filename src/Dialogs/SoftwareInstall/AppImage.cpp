@@ -180,6 +180,14 @@ ShowInstalled() noexcept
     UIActions::Exit(UIActions::ExitAction::RESTART_APPIMAGE);
 }
 
+void
+DeleteStagedSoftware() noexcept
+{
+  /* see InstallAppImage() */
+  if (const auto target = FindReplaceableAppImage(); target != nullptr)
+    File::Delete(target + STAGING_SUFFIX);
+}
+
 bool
 CanInstallSoftware(const SoftwareRecord &record) noexcept
 {
