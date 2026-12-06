@@ -675,6 +675,17 @@ jobs:
               everything check VFB=y SANITIZE=y DEBUG_GLIBCXX=y
           fi
 
+      - name: Set the Kobo release verification key
+        if: >-
+          matrix.target == 'KOBO' && github.repository == 'XCSoar/XCSoar' &&
+          startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEY: ${{ secrets.KOBO_SIGNING_KEY_PEM }}
+        run: |
+          : "${KEY:?Missing KOBO_SIGNING_KEY_PEM}"
+          public=$(printf '%s\n' "$KEY" | tools/sign_kobo_package.py --public-key /dev/stdin)
+          echo "KOBO_SIGNING_KEY=$public" >> "$GITHUB_ENV"
+
       - name: Compile XCSoar - Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -751,6 +762,17 @@ jobs:
             make -j$(nproc) TARGET=${{ matrix.target }} \
               DEBUG=${{ env.DEBUG }} USE_CCACHE=y V=2 testslow
           fi
+
+      - name: Sign the Kobo release before uploading it
+        if: >-
+          matrix.target == 'KOBO' && github.repository == 'XCSoar/XCSoar' &&
+          startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEY: ${{ secrets.KOBO_SIGNING_KEY_PEM }}
+        run: |
+          package=output/KOBO/KoboRoot.tgz
+          printf '%s\n' "$KEY" | tools/sign_kobo_package.py /dev/stdin "$package" "$package.signed"
+          mv "$package.signed" "$package"
 
       - name: Stage Win64 OpenGL unit tests
         if: ${{ success() && matrix.target == 'WIN64OPENGL' }}
