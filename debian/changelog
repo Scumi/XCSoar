@@ -1,3 +1,15 @@
+xcsoar (7.47.1) unstable; urgency=low
+
+  * Fix the OPERA rain radar overlay after the data service moved #3593
+  * Fix Upload Flight reporting an error when the successful reply omits
+    optional fields #3598
+  * Restore the saved cruise zoom when leaving a climb #3599
+  * Keep keyboard focus on the highlighted button in list dialogs
+  * Keep the contest chart fitted to the flight track when replay ends
+  * Fix launcher image generation with ImageMagick 7.1.2
+
+ -- Stefan Schumann <stefan.schumann@posteo.de>  Sat, 12 Dec 2026 18:34:42 +0100
+
 xcsoar (7.47) unstable; urgency=low
 
   * Sign in to WeGlide with a QR code and approve it on your phone: Copilot

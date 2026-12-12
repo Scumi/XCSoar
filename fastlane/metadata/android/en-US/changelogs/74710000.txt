@@ -1,0 +1,1 @@
+Restore the EUMETNET OPERA rain radar and fix WeGlide showing an error after a successful flight upload. Leaving a climb restores the saved cruise zoom. Keyboard focus follows the highlighted button in list dialogs, and the contest chart stays fitted to the flight track after replay.
