@@ -12958,3 +12958,6 @@ msgid "When XCSoar starts, declare the active task to each logger once that logg
 msgstr ""
 msgid "Could not activate the downloaded task."
 msgstr ""
+
+msgid "Unreadable WeGlide server reply"
+msgstr ""

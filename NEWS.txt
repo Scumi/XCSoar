@@ -1,6 +1,9 @@
 Version 7.47.1 - not yet released
 * weather
   - fix the OPERA rain radar overlay after the data service moved #3593
+* WeGlide
+  - fix Upload Flight reporting an error when the successful reply omits
+    optional fields #3598
 
 Version 7.47 - 2026-12-06
 * highlights
