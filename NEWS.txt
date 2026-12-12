@@ -1,3 +1,7 @@
+Version 7.47.1 - not yet released
+* weather
+  - fix the OPERA rain radar overlay after the data service moved #3593
+
 Version 7.47 - 2026-12-06
 * highlights
   - sign in to WeGlide with a QR code and approve it on your

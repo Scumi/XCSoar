@@ -176,7 +176,7 @@ int main()
   const BrokenDateTime noon{BrokenDate{2026, 8, 28}, BrokenTime{12, 7, 30}};
   const auto url = OPERA::MakeCompositeURL(noon);
 
-  ok1(Contains(url, "https://s3.waw3-1.cloudferro.com/openradar-24h/"));
+  ok1(Contains(url, "https://s3.r1.cloud.eumetsat.int/openradar-24h/"));
   ok1(Contains(url, "/2026/08/28/OPERA/COMP/"));
   ok1(Contains(url, "OPERA@20260828T1200@0@DBZH.tiff"));
 

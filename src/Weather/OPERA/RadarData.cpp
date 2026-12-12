@@ -20,7 +20,7 @@
 namespace {
 
 constexpr const char *BUCKET_URL =
-  "https://s3.waw3-1.cloudferro.com/openradar-24h";
+  "https://s3.r1.cloud.eumetsat.int/openradar-24h";
 
 /* the Lambert azimuthal equal-area grid the composite is published
    on, read from the GeoTIFF's own keys */
