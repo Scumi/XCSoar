@@ -414,8 +414,11 @@ GlueMapWindow::SwitchZoomClimb(bool follow) noexcept
      first, so cruise still changes scale. */
   if (circling && climb_zoom_held)
     return;
-  if (follow && !circling)
+  if (!circling) {
+    if (!follow)
+      RestoreMapScale();
     return;
+  }
 
   const auto &polar =
     CommonInterface::GetComputerSettings().polar.glide_polar_task;
@@ -451,12 +454,11 @@ GlueMapWindow::SwitchZoomClimb(bool follow) noexcept
         return;
     }
 
-    const double scale = PhaseMapScale(speed, circling, turn_rate, wind);
+    const double scale = PhaseMapScale(speed, true, turn_rate, wind);
     if (scale > 0) {
       const double current = visible_projection.IsValid()
         ? visible_projection.GetMapScale() : 0;
-      /* Straight flight shows two minutes at minimum speed.  A climb
-         shows the turn being flown and follows it when the circle
+      /* A climb shows the turn being flown and follows it when the circle
          roughly doubles or halves.  A manual zoom stays until the
          climb ends. */
       if (!follow || CirclingScaleChanged(current, scale))

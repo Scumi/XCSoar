@@ -4,6 +4,8 @@ Version 7.47.1 - not yet released
 * WeGlide
   - fix Upload Flight reporting an error when the successful reply omits
     optional fields #3598
+* map
+  - restore the saved cruise zoom when leaving a climb #3599
 
 Version 7.47 - 2026-12-06
 * highlights
