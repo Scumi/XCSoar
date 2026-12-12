@@ -10,6 +10,8 @@ Version 7.47.1 - not yet released
   - keep keyboard focus on the highlighted button in list dialogs
 * analysis
   - keep the contest chart fitted to the flight track when replay ends
+* development
+  - fix launcher image generation with ImageMagick 7.1.2
 
 Version 7.47 - 2026-12-06
 * highlights
